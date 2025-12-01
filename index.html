@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empire Bay Personnel ID Generator</title>
+    
+    <!-- CSS Styles are placed inside the <style> tag -->
+    <style>
+        /* Basic Reset & Page Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            background-color: #1c1c1c; /* Dark background */
+            color: #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: #2c3e50; /* Dark, slate blue */
+            color: #ecf0f1;
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 4px solid #e67e22; /* Orange accent */
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        #header-logo {
+            height: 60px; /* Adjust size as needed */
+            width: auto;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            color: #e67e22; /* Orange accent for title */
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* Main Content Area */
+        main {
+            flex: 1; /* Allows main to grow and push footer down */
+            padding: 40px 20px;
+            display: flex;
+            flex-wrap: wrap; /* Allows items to wrap on smaller screens */
+            gap: 30px; /* Space between the two generators */
+            justify-content: center;
+            align-items: flex-start; /* Align items to the top */
+        }
+
+        .generator-container {
+            background-color: #34495e;
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .generator-container h2 {
+            margin-top: 0;
+            color: #e67e22;
+        }
+
+        /* Form Styles */
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #bdc3c7;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 5px;
+            border: 1px solid #7f8c8d;
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            font-size: 16px;
+            box-sizing: border-box; /* Ensures padding doesn't affect width */
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: #e67e22;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        button:hover {
+            background-color: #d35400;
+            transform: translateY(-2px);
+        }
+
+        /* Result Area Styles */
+        .result-area {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #2c3e50;
+            border-radius: 5px;
+            border: 1px dashed #e67e22;
+            display: none; /* Hidden by default */
+        }
+
+        .result-area.show {
+            display: block;
+        }
+
+        .result-item {
+            margin-bottom: 15px;
+            text-align: left;
+            font-size: 18px;
+        }
+
+        .result-item strong {
+            color: #e67e22;
+        }
+
+        .generated-value {
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            color: #2ecc71; /* Bright green for generated text */
+            background-color: #1c1c1c;
+            padding: 10px;
+            border-radius: 4px;
+            word-wrap: break-word;
+            margin: 5px 0 0 0;
+        }
+
+        /* Footer Styles */
+        footer {
+            background-color: #2c3e50; /* Same as header */
+            color: #95a5a6;
+            text-align: center;
+            padding: 20px;
+            border-top: 4px solid #e67e22; /* Orange accent */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <!-- PALITAN ANG "YOUR_IMGUR_LINK_HERE" NG TUNAY NA LINK NG IYONG LOGO -->
+            <img id="header-logo" src="https://i.imgur.com/fqe7wdD.png" alt="Empire Bay Logo">
+            <h1>Empire Bay Government</h1>
+        </div>
+    </header>
+
+    <main>
+        <!-- DEPARTMENT ID GENERATOR SECTION -->
+        <div class="generator-container">
+            <h2>Government ID Generator</h2>
+            <form id="licenseForm">
+                <div class="input-group">
+                    <label for="licenseName">Personnel Name:</label>
+                    <input type="text" id="licenseName" placeholder="e.g., Jane Doe" required>
+                </div>
+                <!-- NADAGDAG: Department Selector -->
+                <div class="input-group">
+                    <label for="departmentSelect">Department:</label>
+                    <select id="departmentSelect" required>
+                        <option value="" disabled selected>-- Select Department --</option>
+                        <option value="EBMS">EBMS</option>
+                        <option value="EBM">EBM</option>
+                        <option value="EBPD">EBPD</option>
+                    </select>
+                </div>
+                <button type="submit">Generate ID Number</button>
+            </form>
+
+            <div id="licenseResultArea" class="result-area">
+                <h3>Generated ID Number</h3>
+                <!-- NADAGDAG: Result for Department -->
+                <div class="result-item">
+                    <strong>Department:</strong> <span id="licenseResultDepartment"></span>
+                </div>
+                <div class="result-item">
+                    <strong>Name:</strong> <span id="licenseResultName"></span>
+                </div>
+                <div class="result-item">
+                    <strong>ID Number:</strong>
+                    <p id="licenseValue" class="generated-value"></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Trivox Studio. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript Logic is placed inside the <script> tag -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- DEPARTMENT ID GENERATOR LOGIC ---
+            const licenseForm = document.getElementById('licenseForm');
+            const licenseResultArea = document.getElementById('licenseResultArea');
+            const licenseResultName = document.getElementById('licenseResultName');
+            const licenseResultDepartment = document.getElementById('licenseResultDepartment'); // NADAGDAG
+            const licenseValueEl = document.getElementById('licenseValue');
+            const departmentSelect = document.getElementById('departmentSelect'); // NADAGDAG
+
+            // Handle form submission
+            licenseForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const name = document.getElementById('licenseName').value;
+                const selectedDepartment = departmentSelect.value; // Kukuha ng value ng department
+
+                if (!name || !selectedDepartment) {
+                    alert("Please fill in all fields.");
+                    return;
+                }
+
+                const currentYear = new Date().getFullYear();
+                const randomYear = Math.floor(Math.random() * (currentYear - (currentYear - 5) + 1)) + (currentYear - 5);
+                const randomSerial = Math.floor(Math.random() * 90000) + 10000; // Generates a 5-digit number
+                
+                // GAGAMITIN ANG SELECTED DEPARTMENT BILANG PREFIX
+                const licenseNumber = `${selectedDepartment}-${randomYear}-${randomSerial}`;
+
+                // I-UPDATE ANG RESULT DISPLAY
+                licenseResultDepartment.textContent = selectedDepartment; // Itatago ang department
+                licenseResultName.textContent = name;
+                licenseValueEl.textContent = licenseNumber;
+                licenseResultArea.classList.add('show');
+            });
+        });
+    </script>
+
+</body>
+</html>
